@@ -1,0 +1,140 @@
+# E-Commerce Web Application
+
+## Project Overview
+This is a full-stack E-Commerce web application that allows users to register, log in, view products, add items to cart, and place orders. The application includes authentication using token-based login and role-based access for secure navigation.
+
+---
+
+## Features
+
+### User Features
+- User registration
+- User login system
+- Token-based authentication
+- View product list
+- Add products to cart
+- View cart items
+- Place orders
+
+### Security Features
+- Protected routes using token validation
+- Redirect to login page if user is not authenticated
+- Session handling using localStorage token
+
+---
+
+## Tech Stack
+
+Frontend:
+- HTML
+- CSS
+- JavaScript
+
+Backend:
+- Node.js
+- Express.js
+
+Authentication:
+- Token-based authentication (JWT or similar implementation)
+
+---
+
+## Project Flow
+
+1. User opens `index.html`
+2. System checks token in localStorage
+3. If token is not present:
+   - User is redirected to `login.html`
+4. If token is valid:
+   - Product list is displayed
+5. User can browse products and add items to cart
+6. Cart page allows order placement
+
+---
+
+## Authentication Logic
+
+- Token is stored in browser localStorage after login
+- Every protected page checks for token existence
+- If token is missing, user is redirected to login page
+
+Example logic used in frontend:
+
+- Check token from localStorage
+- Redirect to login page if token is null or undefined
+
+---
+
+## API Endpoints
+
+User APIs:
+- POST /register → Create new user
+- POST /login → Authenticate user and generate token
+
+Product APIs:
+- GET /products → Fetch product list
+- POST /products → Add product (admin)
+
+Cart APIs:
+- POST /cart/add → Add item to cart
+- GET /cart → Get cart items
+- DELETE /cart/remove → Remove item
+
+---
+
+## Database
+
+Tables used:
+
+Users:
+- id
+- name
+- email
+- password
+
+Products:
+- id
+- name
+- price
+- description
+
+Cart:
+- id
+- user_id
+- product_id
+
+---
+
+## Key Concepts Used
+
+- Full-stack development
+- REST API integration
+- Token-based authentication
+- Local storage handling
+- Protected routing
+- CRUD operations
+
+---
+
+## Known Behavior
+
+- If token exists in localStorage, user directly accesses product page
+- If token is missing, user is redirected to login page
+- Logout should clear localStorage token
+
+---
+
+## Future Improvements
+
+- Payment gateway integration
+- Order history page
+- Product search and filters
+- Better UI using React
+- Role-based admin dashboard
+- Deployment to cloud platform
+
+---
+
+## Author
+
+Developer: Your Name

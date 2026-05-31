@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>My Products</h1>
+
+<button onclick="window.location.href='cart.html'">
+    Go To Cart 🛒
+</button>
+
+<br><br>
+
+<!-- Product Form -->
+<div id="adminPanel">
+
+    <h3>Add Product</h3>
+
+    <input id="name" placeholder="Product Name">
+    <input id="price" placeholder="Price">
+    <input id="description" placeholder="Description">
+
+    <button onclick="addProduct()">
+        Add Product
+    </button>
+
+</div>
+
+<hr>
+
+<h2>Product List</h2>
+
+<div id="productList"></div>
+
+<script>
+const token = localStorage.getItem("token");
+
+if (!token) {
+    window.location.href = "login.html";
+}
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
